@@ -12,7 +12,7 @@
 set -eu
 
 # https://github.com/google/google-java-format/releases
-readonly version='1.35.0'
+readonly version='2.0.0'
 
 readonly base_dir="${1:-$PWD}"
 
