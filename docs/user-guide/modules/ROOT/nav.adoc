@@ -117,3 +117,4 @@
 ** xref:functions/java/java.adoc[]
 *** xref:functions/java/jar-is-multi-release.adoc[]
 *** xref:functions/java/jar-manifest.adoc[]
+*** xref:functions/java/jar-pom.adoc[]

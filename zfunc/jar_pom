@@ -1,0 +1,21 @@
+# vim:ft=zsh
+
+# shellcheck shell=sh
+
+# SPDX-FileCopyrightText: © 2026 Sebastian Davids <sdavids@gmx.de>
+# SPDX-License-Identifier: Apache-2.0
+
+# unzip needs to be in $PATH
+#   Linux:
+#     sudo apt-get install unzip
+
+# this function needs to be placed in a $FPATH directory
+#
+# add the following to your $ZDOTDIR/.zshrc:
+#
+# autoload -Uz "jar_pom"
+#
+
+jar_pom() {
+  unzip -q -c "$1" '*/pom.xml' 2>/dev/null
+}
