@@ -7,7 +7,7 @@
 ### Builder ###
 
 # https://hub.docker.com/_/alpine
-FROM alpine:3.23.4 AS builder
+FROM alpine:3.24.4 AS builder
 
 RUN mkdir -p /tmp/dist && \
     printf '<!doctype html><title>Test</title><h1>Test</h1>' >/tmp/dist/index.html
@@ -18,7 +18,7 @@ LABEL de.sdavids.docker.group="sdavids-shell-misc" \
 ### Final ###
 
 # https://hub.docker.com/_/busybox
-FROM busybox:1.37.0-musl
+FROM busybox:1.38.0-musl
 
 COPY --from=builder --chown=www-data:www-data /tmp/dist /home/www-data
 
