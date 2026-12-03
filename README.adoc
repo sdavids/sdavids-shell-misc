@@ -19,3 +19,33 @@ endif::[]
 https://sdavids.github.io/sdavids-shell-misc/user-guide/index.html[User Guide]
 
 https://sdavids.github.io/sdavids-shell-misc/developer-guide/index.html[Developer Guide]
+
+[TIP]
+====
+
+Example _zsh_ setup:
+
+[,console]
+----
+mkdir -p ~/{.config/zsh/zfunc,.local/scripts}
+cp zfunc/* ~/.config/zsh/zfunc
+scripts/general/copy_shell_scripts.sh -d ~/.local/scripts
+----
+
+.~/.zshrc
+[,shell]
+----
+export PATH="${HOME}/.local/scripts${PATH:+:${PATH}}"
+
+local_shell_functions="${HOME}/.config/zsh/zfunc"
+
+if [ -d "${local_shell_functions}" ]; then
+ export FPATH="${local_shell_functions}:${FPATH}"
+
+ for f in ${local_shell_functions}; do
+   # shellcheck disable=SC2046
+   autoload -Uz $(ls "${f}")
+ done
+fi
+----
+====

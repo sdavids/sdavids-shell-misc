@@ -13,3 +13,19 @@ project_root
 ...
 ----
 ====
+
+[TIP]
+====
+Example _zsh_ setup:
+
+[,console]
+----
+mkdir -p ~/.local/scripts
+----
+
+.~/.zshrc
+[,shell]
+----
+export PATH="${HOME}/.local/scripts${PATH:+:${PATH}}"
+----
+====

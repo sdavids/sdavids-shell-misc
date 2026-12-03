@@ -38,17 +38,15 @@ In that case, you need to rename or delete one of the scripts before executing t
 
 [TIP]
 ====
-Copy the scripts to a https://docstore.mik.ua/orelly/unix3/upt/ch35_06.htm[$PATH directory].
-
 Example zsh setup:
 
 [,console]
 ----
-$ mkdir ~/.local/scripts
+mkdir ~/.local/scripts
 ----
 
 .~/.zshrc
-[,zsh]
+[,shell]
 ----
 export PATH="${HOME}/.local/scripts${PATH:+:${PATH}}"
 ----

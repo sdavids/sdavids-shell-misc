@@ -21,14 +21,14 @@ Example _zsh_ setup:
 
 [,console]
 ----
-$ mkdir -p ~/.config/zsh/zfunc
-$ cp zfunc/* ~/.config/zsh/zfunc
+mkdir -p ~/.config/zsh/zfunc
+cp zfunc/* ~/.config/zsh/zfunc
 ----
 
 .~/.zshrc
-[,zsh]
+[,shell]
 ----
-readonly local_shell_functions="${HOME}/.config/zsh/zfunc"
+local_shell_functions="${HOME}/.config/zsh/zfunc"
 
 if [ -d "${local_shell_functions}" ]; then
  export FPATH="${local_shell_functions}:${FPATH}"
