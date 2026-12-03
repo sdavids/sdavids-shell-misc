@@ -22,7 +22,8 @@ jobs:
     steps:
       - name: Checkout
         # https://github.com/actions/checkout/releases
-        uses: actions/checkout@v6.0.2
+        # yamllint disable-line rule:line-length
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Classify changes
         # https://github.com/dorny/paths-filter/releases
         uses: dorny/paths-filter@v4.0.1
