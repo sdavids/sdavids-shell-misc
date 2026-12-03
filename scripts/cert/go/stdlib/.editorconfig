@@ -25,3 +25,6 @@ indent_size = 4
 max_line_length = off
 indent_style = tab
 indent_size = 4
+
+[*.toml]
+max_line_length = 80
