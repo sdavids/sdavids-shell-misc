@@ -3,6 +3,6 @@
 
 # https://git-scm.com/docs/gitignore
 
-/.gradle/
-/build/
-/.quarkus/
+.gradle/
+.quarkus/
+build/
