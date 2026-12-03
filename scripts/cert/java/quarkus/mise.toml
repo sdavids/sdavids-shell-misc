@@ -5,3 +5,4 @@
 
 [tools]
 java = "temurin-25.0.5.1+2.0.LTS"
+quarkus = "3.40.2"

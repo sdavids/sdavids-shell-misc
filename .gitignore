@@ -46,3 +46,6 @@ jffi*.dylib
 
 ### Doc Build ###
 build/
+
+### Quarkus ###
+.quarkus/
