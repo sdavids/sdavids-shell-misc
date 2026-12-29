@@ -5,7 +5,7 @@
 
 set -eu
 
-# https://hub.docker.com/r/kjarosh/latex
+# https://hub.docker.com/r/kjarosh/latex/tags
 readonly latex_version=2025.2
 readonly latex_image="kjarosh/latex:${latex_version}"
 
