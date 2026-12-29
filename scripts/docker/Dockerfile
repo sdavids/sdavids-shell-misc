@@ -27,7 +27,7 @@ CMD ["httpd", "-v", "-f", "-p", "3000", "-h", "/home/www-data"]
 
 # https://boxmatrix.info/wiki/Property:wget
 HEALTHCHECK --interval=5s --timeout=5s --start-period=5s \
-	CMD wget -q -T 3 --spider 'http://localhost:3000/' || exit 1
+	CMD ["wget", "-q", "-T", "3", "--spider", "http://localhost:3000/"]
 
 # https://github.com/opencontainers/image-spec/blob/master/annotations.md
 LABEL org.opencontainers.image.licenses="Apache-2.0" \
