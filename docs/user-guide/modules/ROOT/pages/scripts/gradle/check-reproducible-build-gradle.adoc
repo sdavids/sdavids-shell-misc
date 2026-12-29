@@ -20,6 +20,11 @@ In the case of a non-reproducible build, the output of this script will show the
 
 [TIP]
 ====
+You can investigate the differences with https://diffoscope.org[diffoscope].
+====
+
+[TIP]
+====
 Copy the script into your Gradle project:
 
 [,text]
