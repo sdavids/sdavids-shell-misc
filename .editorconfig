@@ -16,6 +16,12 @@ indent_size = 2
 [*.sh]
 max_line_length = off
 
+[zfunc/*]
+max_line_length = off
+
+[.githooks/*]
+max_line_length = off
+
 [*.adoc]
 max_line_length = off
 
