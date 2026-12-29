@@ -32,6 +32,8 @@ jobs:
         # https://github.com/actions/checkout/releases
         # yamllint disable-line rule:line-length
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set pipx directories
         # the runner image points pipx at the root-owned /opt/pipx, whose
         # files the cache cannot restore; use the per-user directories instead
