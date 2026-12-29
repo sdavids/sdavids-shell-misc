@@ -8,4 +8,4 @@ module sdavids.de/sdavids-shell-misc-cert
 go 1.27
 
 // https://go.dev/doc/devel/release
-toolchain go1.27.4
+toolchain go1.27.5
