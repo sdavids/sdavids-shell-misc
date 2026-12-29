@@ -24,6 +24,23 @@ jobs:
         # https://github.com/actions/checkout/releases
         # yamllint disable-line rule:line-length
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set pipx directories
+        # the runner image points pipx at the root-owned /opt/pipx, whose
+        # files the cache cannot restore; use the per-user directories instead
+        run: |
+          mkdir --parents "${HOME}/.local/bin" "${HOME}/.local/share/pipx"
+          echo "PIPX_BIN_DIR=${HOME}/.local/bin" >> "${GITHUB_ENV}"
+          echo "PIPX_HOME=${HOME}/.local/share/pipx" >> "${GITHUB_ENV}"
+      - name: Cache pipx
+        # https://github.com/actions/cache/releases
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.local/bin
+            ~/.local/share/pipx
+          # yamllint disable-line rule:line-length
+          key: pipx-${{ runner.os }}-
+          restore-keys: pipx-${{ runner.os }}-
       - name: Classify changes
         # https://github.com/dorny/paths-filter/releases
         # yamllint disable-line rule:line-length
