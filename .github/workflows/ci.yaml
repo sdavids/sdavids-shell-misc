@@ -25,12 +25,17 @@ jobs:
       #
       # https://github.com/reteps/dockerfmt/releases
       DOCKERFMT_VERSION: 1.0.0
+      DOCKERFMT_MD5: 7b356afafd1bc6f745160d477e194875
       # https://github.com/hadolint/hadolint/releases
       HADOLINT_VERSION: 2.19.0
+      # yamllint disable-line rule:line-length
+      HADOLINT_SHA256: be87c92c3ffa61ebaaa241784b133250fdc024f3c15c3b86a02137d967af599c
       # https://github.com/fsfe/reuse-tool/releases
       REUSE_VERSION: 6.3.0
       # https://github.com/koalaman/shellcheck/releases
       SHELLCHECK_VERSION: 0.12.0
+      # yamllint disable-line rule:line-length
+      SHELLCHECK_SHA256: 28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754
       # https://github.com/adrienverge/yamllint/releases
       YAMLLINT_VERSION: 1.38.0
     steps:
@@ -105,6 +110,8 @@ jobs:
             curl --fail --silent --show-error --location --retry 5 \
               --output shellcheck.tar.xz \
               "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+            echo "${SHELLCHECK_SHA256}  shellcheck.tar.xz" |
+              sha256sum --check --status
             # strip the tarball's top-level directory into the cache dir
             tar --extract --xz --file shellcheck.tar.xz \
               --directory="${cache_dir}" \
@@ -161,6 +168,7 @@ jobs:
             curl --fail --silent --show-error --location --retry 5 \
               --output dockerfmt.tar.gz \
               "https://github.com/reteps/dockerfmt/releases/download/v${DOCKERFMT_VERSION}/dockerfmt-v${DOCKERFMT_VERSION}-linux-amd64.tar.gz"
+            echo "${DOCKERFMT_MD5}  dockerfmt.tar.gz" | md5sum --check --status
             tar --extract --gzip --file dockerfmt.tar.gz \
               --directory="${cache_dir}"
           fi
@@ -188,6 +196,8 @@ jobs:
             curl --fail --silent --show-error --location --retry 5 \
               --output "${cache_dir}/hadolint" \
               "https://github.com/hadolint/hadolint/releases/download/v${HADOLINT_VERSION}/hadolint-linux-x86_64"
+            echo "${HADOLINT_SHA256}  ${cache_dir}/hadolint" |
+              sha256sum --check --status
           fi
           install "${cache_dir}/hadolint" "${HOME}/.local/bin/"
           hadolint --version
