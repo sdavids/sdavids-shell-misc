@@ -33,15 +33,15 @@ Chrome, Docker, Firefox, and Safari need no further configuration.
 
 Safari::
 +
-image::ca-cert-safari.png[]
+image::ca-cert-safari.png[Safari certificate pane showing the localhost certificate as valid]
 
 Chrome::
 +
-image::ca-cert-chrome.png[]
+image::ca-cert-chrome.png[Chrome certificate viewer showing the General tab of the localhost certificate]
 
 Firefox::
 +
-image::ca-cert-firefox.png[]
+image::ca-cert-firefox.png[Firefox certificate page showing the localhost certificate issued by the Easy-RSA CA]
 ====
 
 [IMPORTANT]
@@ -154,7 +154,7 @@ $ scripts/cert/create_ca_based_cert.sh -d ~/.local/secrets/certs/https.internal 
 
 === Firefox (SEC_ERROR_UNKNOWN_ISSUER)
 
-image::ca-firefox.png[]
+image::ca-firefox.png[Firefox warning page with the error code SEC_ERROR_UNKNOWN_ISSUER]
 
 Restart Firefox to refresh its CA root certificates from the system's trust store.
 

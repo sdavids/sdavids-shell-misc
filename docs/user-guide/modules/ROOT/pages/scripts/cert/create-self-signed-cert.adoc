@@ -151,14 +151,14 @@ Adding 'https.internal' certificate (expires on: 2024-02-19) to keychain /Users/
 
 Check your "login" keychain in _Keychain Access_; _Secure Sockets Layer (SSL)_ should be set to "Always Trust":
 
-image::self-signed-macos.png[]
+image::self-signed-macos.png[Keychain Access showing the SSL trust setting of the localhost certificate]
 
 [#create-self-signed-cert-firefox]
 === Firefox (MOZILLA_PKIX_ERROR_SELF_SIGNED_CERT)
 
 Bypass the https://support.mozilla.org/en-US/kb/error-codes-secure-websites#w_self-signed-certificate[self-signed certificate warning] by clicking "Advanced" and then "Accept the Risk and Continue":
 
-image::self-signed-firefox.png[]
+image::self-signed-firefox.png[Firefox warning page with the Accept the Risk and Continue button circled]
 
 [#create-self-signed-cert-examples]
 == Examples

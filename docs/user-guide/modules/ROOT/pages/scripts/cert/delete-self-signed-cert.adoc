@@ -61,11 +61,11 @@ Removing 'https.internal' certificate from keychain /Users/example/Library/Keych
 
 Delete the certificate in `Firefox > Preferences > Privacy & Security > Certificates`; click "View Certificates...":
 
-image::self-signed-firefox-delete-1.png[]
+image::self-signed-firefox-delete-1.png[Firefox Privacy & Security settings with the View Certificates button circled]
 
 Click on the "Servers" tab:
 
-image::self-signed-firefox-delete-2.png[]
+image::self-signed-firefox-delete-2.png[Certificate Manager dialog showing the Servers tab with the localhost exception selected]
 
 Select the certificate and click "Delete...".
 

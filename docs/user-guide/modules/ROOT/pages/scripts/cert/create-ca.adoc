@@ -107,7 +107,7 @@ $ stat -f '%A %N' ~/.local/secrets/easyrsa/pki/ca.crt
 
 Check your "System" keychain in _Keychain Access_; _When using this certificate_ should be set to "Always Trust":
 
-image::ca-macos.png[]
+image::ca-macos.png[Keychain Access showing the CA root certificate trust settings set to Always Trust]
 
 == Prerequisites
 
