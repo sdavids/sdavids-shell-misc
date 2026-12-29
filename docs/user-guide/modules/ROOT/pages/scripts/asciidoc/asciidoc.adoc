@@ -16,5 +16,5 @@ The sources are available at https://github.com/sdavids/sdavids-shell-misc/blob/
 
 The Antora playbook can be accessed at https://github.com/sdavids/sdavids-shell-misc/blob/main/docs/antora-playbook.yml[antora-playbook.yaml].
 
-The GitHub Action for publishing this documentation site is available at https://github.com/sdavids/sdavids-shell-misc/blob/main/.github/workflows/publish.yml[publish.yml].
+The GitHub Action for publishing this documentation site is available at https://github.com/sdavids/sdavids-shell-misc/blob/main/.github/workflows/gh-pages.yaml[gh-pages.yaml].
 ====
