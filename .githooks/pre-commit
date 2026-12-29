@@ -8,9 +8,22 @@
 set -eu
 
 if [ -z "${GIT_REFLOG_ACTION+x}" ]; then
+  stash_before="$(git rev-parse --verify --quiet refs/stash || echo none)"
+
   git stash --quiet --include-untracked --keep-index
 
-  trap 'git stash pop --quiet 2>/dev/null' EXIT INT QUIT TSTP
+  stash_after="$(git rev-parse --verify --quiet refs/stash || echo none)"
+
+  # only set the trap if this hook created a stash, so pre-existing stashes
+  # are never touched; warn loudly if the stash cannot be restored
+  if [ "${stash_after}" != "${stash_before}" ]; then
+    trap '
+      if ! git stash pop --quiet; then
+        printf "%s\n" "WARNING: could not restore stashed changes; they are still in the stash:" >&2
+        git --no-pager stash list >&2
+      fi
+    ' EXIT INT QUIT TSTP
+  fi
 fi
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
