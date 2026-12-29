@@ -7,7 +7,7 @@
 
 {script_url}[This script^] will typeset a given root document into a PDF.
 
-The following parameter is required:
+The script requires the following parameter:
 
 `r` :: the root document file; relative to the source directory `-s`
 
@@ -16,12 +16,12 @@ The following parameters are optional:
 `f` :: delete the output directory before typesetting
 `n` :: turn caching off, i.e., the auxiliary files will not be kept
 `o` :: the output directory (`$PWD/build` if not given)
-`s` :: the source the directory (`$PWD/src` if not given)
+`s` :: the source directory (`$PWD/src` if not given)
 `v` :: show diagnostic messages during typesetting
 
 [NOTE]
 ====
-The PDF is generated using the https://tug.org/xetex/[XeTeX] typesetting engine.
+The script generates the PDF using the https://tug.org/xetex/[XeTeX] typesetting engine.
 ====
 
 [NOTE]
@@ -64,14 +64,13 @@ Create Date                     : 1970:01:01 00:00:00Z                    <5>
 
 <1> these auxiliary files speed up subsequent PDF generations
 <2> the typeset PDF
-<5> `Create Date` has been set to current date
-<4> the output directory has been cleaned (`-f`) and no auxiliary files have been created (`-n`)
+<3> `Create Date` has been set to current date
+<4> the script cleaned the output directory (`-f`) and created no auxiliary files (`-n`)
 <5> `Create Date` has been set to the value of `SOURCE_DATE_EPOCH`
 
 == Example
 
-{main_tex_url}[main.tex],
-{germanarticle_cls_url}[germanarticle.cls]
+{main_tex_url}[main.tex], {germanarticle_cls_url}[germanarticle.cls]
 
 [,console]
 ----

@@ -9,7 +9,7 @@
 ====
 This script will remove all `.DS_Store` files from the working tree, from the index, and from the file system.
 
-You need to commit the changes afterward (if any `.DS_Store` files have previously been committed to the repository).
+Commit the changes afterward (if you previously committed any `.DS_Store` files to the repository).
 ====
 
 == Usage

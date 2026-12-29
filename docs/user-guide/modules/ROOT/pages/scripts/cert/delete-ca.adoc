@@ -9,7 +9,7 @@ The following parameter is optional:
 
 `y` :: assume "yes" as answer to all prompts and run non-interactively
 
-The certificate authority will be deleted from the following location:
+The script deletes the certificate authority from the following location:
 
 Linux::
 +
@@ -27,14 +27,14 @@ macOS::
 ====
 Chrome, Firefox, and Safari need no further configuration--you should restart your browser though.
 
-Docker needs to be restarted.
+Restart Docker.
 ====
 
 [IMPORTANT]
 ====
-On CentOS, Debian, Fedora, Mint, Red Hat, and Ubuntu you need to remove the CA root certificate from your trust store manually.
+On CentOS, Debian, Fedora, Mint, Red Hat, and Ubuntu, remove the CA root certificate from your trust store manually.
 
-On macOS, you need to remove the CA root certificate from your "System" keychain in _Keychain Access_ manually.
+On macOS, remove the CA root certificate from your "System" keychain in _Keychain Access_ manually.
 ====
 
 [TIP]

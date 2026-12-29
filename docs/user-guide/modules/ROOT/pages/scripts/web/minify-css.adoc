@@ -11,7 +11,7 @@ This script uses https://github.com/browserslist/browserslist[browserslist] to d
 ====
 If you do not want the https://browserslist.dev/?q=ZGVmYXVsdHM%3D[defaults], you have https://lightningcss.dev/transpilation.html#cli[several options] to change them.
 
-For example, via the following file:
+For example, with the following file:
 
 ..browserslistrc
 [,text]
@@ -30,6 +30,4 @@ $ scripts/web/minify_css.sh dist
 
 == Prerequisites
 
-* xref:developer-guide::dev-environment/dev-installation.adoc#node-version-manager[npx]
-or
-xref:developer-guide::dev-environment/dev-installation.adoc#pnpm[pnpm]
+* xref:developer-guide::dev-environment/dev-installation.adoc#node-version-manager[npx] or xref:developer-guide::dev-environment/dev-installation.adoc#pnpm[pnpm]

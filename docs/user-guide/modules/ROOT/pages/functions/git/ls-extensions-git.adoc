@@ -49,15 +49,15 @@ $ ls_extensions_git                                                       <5>
 ----
 ====
 
-<1> Both `gradlew.bat` and `gradle-wrapper.jar` have no attributes set--if we added them to the Git index at this point, they would https://dev.to/deadlybyte/please-add-gitattributes-to-your-git-repository-1jld[not be handled properly] by Git.
+<1> Both `gradlew.bat` and `gradle-wrapper.jar` have no attributes set--if we added them to the Git index at this point, Git would https://dev.to/deadlybyte/please-add-gitattributes-to-your-git-repository-1jld[not handle them properly].
 
 <2> Add the appropriate attributes for JAR and Windows batch files.
 
-<3> Nothing has been added to the Git index yet: So `ls_extensions_git` shows no file extensions.
+<3> The Git index is still empty, so `ls_extensions_git` shows no file extensions.
 
 <4> Add both files to the Git index.
 
-<5> Both file extensions will be reported once they are in the Git index.
+<5> Both file extensions are reported once they are in the Git index.
 
 == Usage
 

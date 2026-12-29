@@ -5,7 +5,7 @@
 
 {script_url}[This script^] will display the minimum Java runtime version necessary for the given JAR file.
 
-The minimum Java runtime version is determined by evaluating the classes contained in the JAR file:
+The script determines the minimum Java runtime version by evaluating the classes in the JAR file:
 The class with the highest Java (class file) version determines the version displayed by this script.
 
 [WARNING]

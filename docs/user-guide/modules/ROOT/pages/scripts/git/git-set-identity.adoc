@@ -19,16 +19,16 @@ $ scripts/git/git_set_identity.sh -d ~/workspace/company/project -e user@company
 See: <<example, longer example>>
 ====
 
-The following parameters are required:
+The script requires the following parameters:
 
-`e` :: the email to be used for the identity; can be omitted if `git config get user.email` is set, and you want to use its value; also used for GPG secret key retrieval if `-s` is not set
+`e` :: the email the script uses for the identity; you can omit it if `git config get user.email` is set and you want to use its value; the script also uses it for GPG secret key retrieval if `-s` is not set
 
-`n` :: the name to be used for the identity; can be omitted if `git config get user.name` is set, and you want to use its value
+`n` :: the name the script uses for the identity; you can omit it if `git config get user.name` is set and you want to use its value
 
-The following parameters are optional:
+The script accepts the following optional parameters:
 
 `d` :: the directory (`$PWD` if not given) containing a Git repository
-`r` :: used in conjuction with `-d` to set the identity in direct child directories of the given directory
+`r` :: used in conjunction with `-d` to set the identity in direct child directories of the given directory
 +
 [NOTE]
 ====
@@ -45,8 +45,8 @@ root            <1>
 └── two         <2>
 ----
 
-<1> identity will not be set
-<2> identity will be set if a Git repository
+<1> the script does not set the identity
+<2> the script sets the identity if a Git repository
 ====
 
 `s` :: the path to the https://git-scm.com/book/en/v2/Git-on-the-Server-Generating-Your-SSH-Public-Key#_generate_ssh_key[SSH public key] if you want to use https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgformat[Git SSH signing]
@@ -55,24 +55,24 @@ root            <1>
 ====
 This script will set up https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work[key signing] if
 
-. a valid SSH public key is given via `-s`
+. you give a valid SSH public key with `-s`
 . the following conditions are met:
 .. `git config get gpg.program` or `gpg`/`gpg2` is installed
 .. a GPG secret key for the given email exists
 
-In that case, the following Git configuration will be applied in addition to `user.email` and `user.name`:
+In that case, the script applies the following Git configuration in addition to `user.email` and `user.name`:
 
 commit.gpgSign :: set to `true`
 tag.forceSignAnnotated :: set to `true`
 tag.gpgSign :: set to `true`
-user.signingKey :: set to the SSH public key given via `-s` or the first secret key returned by `gpg --list-secret-keys` for the given email if  `-s` is not set
-gpg.format:: set to `ssh` if an SSH public key is given via `-s`, otherwise set to `openpgp`
-gpg.ssh.allowedSignersFile:: set to the argument of `-a` if given and `-s` is also used otherwise it will be not set
+user.signingKey :: set to the SSH public key you give with `-s` or the first secret key `gpg --list-secret-keys` returns for the given email if `-s` is not set
+gpg.format:: set to `ssh` if you give an SSH public key with `-s`, otherwise set to `openpgp`
+gpg.ssh.allowedSignersFile:: set to the argument of `-a` if you give it and `-s` is also used; otherwise, the script does not set it
 ====
 
 [IMPORTANT]
 ====
-If you want to use https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgformat[Git SSH signing], you need to configure the https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgsshallowedSignersFile[allowed signers file] in order for the local verification to work.
+If you want to use https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgformat[Git SSH signing], configure the https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgsshallowedSignersFile[allowed signers file] for the local verification to work.
 
 local:: I suggest configuring it globally instead of per repository (`-a`):
 +
@@ -99,7 +99,7 @@ example@example.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEGXWK6
 ----
 
 GitHub:: https://github.com/settings/ssh/new[Add new SSH Key]--"Key type" should be "Signing Key"
-GitLb:: https://gitlab.com/-/user_settings/ssh_keys[Add an SSH key]--"Usage type" should either be "Signing" or "Authentication & Signing"
+GitLab:: https://gitlab.com/-/user_settings/ssh_keys[Add an SSH key]--"Usage type" should either be "Signing" or "Authentication & Signing"
 ====
 
 == Usage

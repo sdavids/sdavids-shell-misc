@@ -10,7 +10,7 @@ The following parameters are optional:
 `c` :: the common name (`localhost` if not given) of the certificate
 `d` :: the directory (`$PWD` if not given) containing the key and certificate; the directory will be also deleted if empty and not `$PWD`
 
-On macOS, the certificate will be removed from the "login" keychain also.
+On macOS, the script also removes the certificate from the "login" keychain.
 
 [NOTE]
 ====
@@ -18,7 +18,7 @@ Chrome and Safari need no further configuration.
 
 For Firefox, the old certificate has to be <<delete-self-signed-cert-firefox,deleted manually>>.
 
-Docker needs to be restarted.
+Restart Docker.
 ====
 
 [TIP]
@@ -59,7 +59,7 @@ Removing 'https.internal' certificate from keychain /Users/example/Library/Keych
 [#delete-self-signed-cert-firefox]
 === Firefox
 
-You need to delete the certificate via `Firefox > Preferences > Privacy & Security > Certificates`; click "View Certificates...":
+Delete the certificate in `Firefox > Preferences > Privacy & Security > Certificates`; click "View Certificates...":
 
 image::self-signed-firefox-delete-1.png[]
 

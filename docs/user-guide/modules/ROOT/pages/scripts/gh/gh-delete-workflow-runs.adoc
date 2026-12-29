@@ -3,32 +3,32 @@
 = gh_delete_workflow_runs
 :script_url: https://github.com/sdavids/sdavids-shell-misc/blob/main/scripts/gh/gh_delete_workflow_runs.sh
 
-{script_url}[This script^] will the delete the https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs[GitHub Action workflow runs] of a given repository.
+{script_url}[This script^] will delete the https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs[GitHub Action workflow runs] of a given repository.
 
-The following parameters are required:
+The script requires the following parameters:
 
-`k` :: the number of workflow runs to keep (range: [0, n]); older workflow runs will be deleted first
+`k` :: the number of workflow runs to keep (range: [0, n]); the script deletes older workflow runs first
 +
 [NOTE]
 ====
 `-k 0`:: will delete all workflow runs.
 
-`-k n`:: if `n` is greater than the number of existing workflow runs then no runs will be deleted
+`-k n`:: if `n` is greater than the number of existing workflow runs, then the script does not delete any runs
 ====
 
-`r` :: the name of the repository (without the `.git` extension) for which the workflow runs should be deleted; the name is not case-sensitive
+`r` :: the name of the repository (without the `.git` extension) from which the script deletes workflow runs; the name is not case-sensitive
 
 The following parameter is optional:
 
 `y` :: assume "yes" as answer to all prompts and run non-interactively
 
-The following environment variable is required:
+The script requires the following environment variable:
 
-`GH_DELETE_WORKFLOW_RUNS_TOKEN_FILE` :: the path to the file containing the https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api?apiVersion=2022-11-28#authenticating-with-a-personal-access-token[GitHub access token] has the https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens?apiVersion=2022-11-28#repository-permissions-for-actions[`actions:rw` permission]
+`GH_DELETE_WORKFLOW_RUNS_TOKEN_FILE` :: the path to the file containing the https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api?apiVersion=2022-11-28#authenticating-with-a-personal-access-token[GitHub access token]; the token has the https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens?apiVersion=2022-11-28#repository-permissions-for-actions[`actions:rw` permission]
 +
 [NOTE]
 ====
-Information on how to create an GitHub access token can be found at: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token[GitHub - Creating a fine-grained personal access token]
+Information on how to create a GitHub access token can be found at: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token[GitHub - Creating a fine-grained personal access token]
 ====
 
 [NOTE]

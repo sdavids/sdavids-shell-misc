@@ -12,7 +12,7 @@ This section contains scripts related to <<standalone-certificates,standalone>> 
 Standalone certificates are useful if
 
 * you do not use mutual TLS
-* the HTTP-client can be configured to ignore self-signed certificates
+* you can configure the HTTP-client to ignore self-signed certificates
 +
 [,console]
 ----
@@ -37,7 +37,7 @@ xref:scripts/cert/verify-self-signed-cert.adoc[]:: verify a private key and a se
 Certificate-authority-based certificates are useful if
 
 * you want to use mutual TLS
-* the server's certificate verifier does not support using a trust anchor as both a CA certificate and an end-entity certificate, (e.g., https://docs.rs/craftls/latest/rustls/#non-features[rusttls])
+* the server's certificate verifier does not support using a trust anchor as both a CA certificate and an end-entity certificate (e.g., https://docs.rs/craftls/latest/rustls/#non-features[rusttls])
 ====
 
 [TIP]

@@ -9,12 +9,12 @@
 The following parameters are optional:
 
 `c` :: the common name (`localhost` if not given) of the certificate
-`d` :: the directory (`$PWD` if not given) the key and certificate will be created in; will be created if it does not exit
+`d` :: the directory (`$PWD` if not given) where the script creates the key and certificate; the script creates the directory if it does not exist
 `v` :: the lifetime of the certificate in days (range: [1, 24855]; `30` if not given)
 +
 [WARNING]
 ====
-Certificates with a lifetime exceeding 180 days will https://support.apple.com/en-us/103214[not be accepted by the Apple platform] or Safari.
+https://support.apple.com/en-us/103214[Apple platforms] or Safari will not accept certificates with a lifetime exceeding 180 days.
 
 As of March 15, 2029, the maximum lifetime for a certificate will be https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days[47 days].
 ====
@@ -24,7 +24,7 @@ As of March 15, 2029, the maximum lifetime for a certificate will be https://www
 The certificate created by this script is useful if
 
 * you want to use mutual TLS
-* the server's certificate verifier does not support using a trust anchor as both a CA certificate and an end-entity certificate, (e.g., https://docs.rs/craftls/latest/rustls/#non-features[rusttls])
+* the server's certificate verifier does not support using a trust anchor as both a CA certificate and an end-entity certificate (e.g., https://docs.rs/craftls/latest/rustls/#non-features[rusttls])
 ====
 
 [NOTE]
@@ -75,7 +75,7 @@ WARNING: /etc/hosts does not have an entry for '127.0.0.1 https.internal'
 
 [WARNING]
 ====
-Both `key.pem` and `cert.pem` https://owasp.org/www-project-devsecops-guideline/latest/01a-Secrets-Management[should not be checked into version control]!
+Do not check `key.pem` and `cert.pem` into https://owasp.org/www-project-devsecops-guideline/latest/01a-Secrets-Management[version control]!
 
 If the given directory is inside a Git working tree, the script will offer to modify the https://git-scm.com/docs/gitignore[.gitignore] file:
 
@@ -239,7 +239,7 @@ $ go run server.go
 * https://man.archlinux.org/man/core/man-pages/sysexits.h.3head[Exit Codes for Programs]
 
 [#create-ca-based-cert-https-nodejs]
-=== NodeJS
+=== Node.js
 
 link:{repo_url}/scripts/cert/js/nodejs/server.mjs[server.mjs]
 

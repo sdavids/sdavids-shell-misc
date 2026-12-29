@@ -7,17 +7,17 @@
 
 The following parameters are optional:
 
-`d` :: the directory (`$PWD` if not given) the root certificate should be copied to; will be created if it does not exit
+`d` :: the directory (`$PWD` if not given) where the script copies the root certificate; the script creates it if it does not exist
 `y` :: assume "yes" as answer to all prompts and run non-interactively
 
 [IMPORTANT]
 ====
-Ensure that the xref:scripts/cert/create-ca.adoc[certificate authority has been created].
+Ensure that you xref:scripts/cert/create-ca.adoc[created the certificate authority].
 ====
 
 [WARNING]
 ====
-`ca.crt` https://owasp.org/www-project-devsecops-guideline/latest/01a-Secrets-Management[should not be checked into version control]!
+Do not check `ca.crt` into https://owasp.org/www-project-devsecops-guideline/latest/01a-Secrets-Management[version control]!
 
 If the given directory is inside a Git working tree, the script will offer to modify the https://git-scm.com/docs/gitignore[.gitignore] file:
 

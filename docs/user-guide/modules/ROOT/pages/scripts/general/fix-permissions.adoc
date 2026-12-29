@@ -5,20 +5,20 @@
 
 {script_url}[This script^] will fix the directory, file, and script permissions in the given directory (`$PWD` if not given) and its subdirectories.
 
-The https://www.redhat.com/sysadmin/linux-file-permissions-explained[permissions] will be fixed in the following way (if `-u` or `-g` are not used):
+The script fixes the https://www.redhat.com/sysadmin/linux-file-permissions-explained[permissions] in the following way (if you do not use `-u` or `-g`):
 
 directories:: set to `700`
 files:: set to `600`
 shell scripts (`*.sh`):: set to `700`
 
-The following parameter is required:
+The script requires the following parameter:
 
-`d` :: the directory (`$PWD` if not given) in which the permissions will be fixed
+`d` :: the directory (`$PWD` if not given) where the script fixes the permissions
 
 The following parameters are optional:
 
-`g` :: also fix the group permissions (`770`/`660`/`770`); cannot be used together with `-u`
-`u` :: use the current process' https://man.archlinux.org/man/umask.2[umask] to fix the permissions; cannot be used together with `-g`
+`g` :: also fix the group permissions (`770`/`660`/`770`); you cannot use it together with `-u`
+`u` :: use the current process' https://man.archlinux.org/man/umask.2[umask] to fix the permissions; you cannot use it together with `-g`
 `y` :: assume "yes" as answer to all prompts and run non-interactively
 
 [IMPORTANT]
@@ -28,11 +28,11 @@ The permissions of the given directory (`-d`) itself are not modified.
 
 [NOTE]
 ====
-`node_modules` and `.pnpm-store` directories will be ignored.
+The script ignores `node_modules` and `.pnpm-store` directories.
 
-If the given directory (`-d`) is a Git repository, and it has https://git-scm.com/docs/githooks[Git hooks] configured (`git config get core.hooksPath`) then this script will ignore the git hooks directory.
+If the given directory (`-d`) is a Git repository, and it has https://git-scm.com/docs/githooks[Git hooks] configured (`git config get core.hooksPath`) then this script will ignore the Git hooks directory.
 
-If you use https://typicode.github.io/husky/[Husky] then the Husky base directory (`.husky`) will be ignored.
+If you use https://typicode.github.io/husky/[Husky], the script ignores the Husky base directory (`.husky`).
 ====
 
 == Usage
@@ -135,17 +135,17 @@ $ tree --noreport -p -a -I .git /tmp/test
 └── [-rwx------]  s.sh                                                    <6>
 ----
 
-<1> the Git hooks directory and its files are ignored
+<1> the script ignores the Git hooks directory and its files
 
-<2> the `.pnpm-store` directories and their subdirectories and files are ignored
+<2> the script ignores the `.pnpm-store` directories and their subdirectories and files
 
-<3> the `node_modules` directories and their subdirectories and files are ignored
+<3> the script ignores the `node_modules` directories and their subdirectories and files
 
-<4> directory permissions have been fixed
+<4> the script fixed the directory permissions
 
-<5> file permissions have been fixed
+<5> the script fixed the file permissions
 
-<6> script permissions have been fixed
+<6> the script fixed the permissions on the scripts
 
 == More Information
 

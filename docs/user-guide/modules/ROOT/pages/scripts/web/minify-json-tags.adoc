@@ -53,7 +53,7 @@ $ find dist -type f -name '*.html' -exec node scripts/web/minify_json_tags.mjs {
 +
 [NOTE]
 ====
-Afterward, you need to install the dependencies of this script:
+Afterward, install the dependencies of this script:
 
 [,console]
 ----

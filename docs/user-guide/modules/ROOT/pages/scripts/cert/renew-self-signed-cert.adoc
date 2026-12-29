@@ -13,12 +13,12 @@ The following parameters are optional:
 +
 [WARNING]
 ====
-Certificates with a lifetime exceeding 180 days will https://support.apple.com/en-us/103214[not be accepted by the Apple platform] or Safari.
+https://support.apple.com/en-us/103214[Apple platforms] or Safari will not accept certificates with a lifetime exceeding 180 days.
 
 As of March 15, 2029, the maximum lifetime for a certificate will be https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days[47 days].
 ====
 
-On macOS, the certificate will be renewed in the "login" keychain also.
+On macOS, the script also renews the certificate in the "login" keychain.
 
 [NOTE]
 ====
@@ -26,7 +26,7 @@ Chrome and Safari need no further configuration.
 
 For Firefox the old certificate has to be xref:scripts/cert/delete-self-signed-cert.adoc#delete-self-signed-cert-firefox[deleted manually], and the renewed one has to be xref:scripts/cert/create-self-signed-cert.adoc#create-self-signed-cert-firefox[added manually].
 
-Docker needs to be restarted.
+Restart Docker.
 ====
 
 [TIP]

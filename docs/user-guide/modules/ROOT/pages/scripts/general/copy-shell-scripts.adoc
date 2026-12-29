@@ -5,21 +5,21 @@
 
 {script_url}[This script^] will copy the `*.sh` files in the given directory (`$PWD` if not given) and its subdirectories to the destination directory.
 
-You are prompted to overwrite existing files.
+The script prompts you to overwrite existing files.
 
-The copied files will have their permissions set to `700`.
+The script sets the permissions of the copied files to `700`.
 
-On macOS, all https://ss64.com/mac/xattr.html[extended attributes] of the copied files will be cleared.
+On macOS, the script clears all https://ss64.com/mac/xattr.html[extended attributes] of the copied files.
 
-The following parameter is required:
+The script requires the following parameter:
 
-`d` :: the destination directory; the given directory will be created if it does not exit
+`d` :: the destination directory; the script creates the given directory if it does not exist
 
 The following parameters are optional:
 
 `f` :: overwrite existing files without a prompt
-`g` :: add _group_ read and execute permissions; can be combined with `-o`
-`o` :: add _other_ read and execute permissions; can be combined with `-g`
+`g` :: add _group_ read and execute permissions; you can combine it with `-o`
+`o` :: add _other_ read and execute permissions; you can combine it with `-g`
 `y` :: assume "yes" as answer to all prompts and run non-interactively
 
 [NOTE]
@@ -33,7 +33,7 @@ a.sh
   /tmp/src/a.sh
 ----
 
-In that case, you need to rename or delete one of the scripts before executing this script again.
+In that case, rename or delete one of the scripts before executing this script again.
 ====
 
 [TIP]

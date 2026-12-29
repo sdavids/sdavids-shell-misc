@@ -16,7 +16,7 @@ The generated file contains two sections:
 . general ignores
 . all top-level directories and files
 
-It should be used as a starting point, i.e., you should remove entries which should not be ignored.
+Use it as a starting point: remove the entries one does not want to ignore.
 ====
 
 == Usage

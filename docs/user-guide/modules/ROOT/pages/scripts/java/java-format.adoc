@@ -7,7 +7,7 @@
 
 [NOTE]
 ====
-Both `module-info.java` and `package-info.java` are formatted as well.
+The script also formats `module-info.java` and `package-info.java`.
 ====
 
 [IMPORTANT]
@@ -16,7 +16,7 @@ This script needs internet access if it does not find the cached JAR file.
 
 It will download and cache the https://github.com/google/google-java-format/releases[google-java-format] JAR.
 
-The JAR is cached in the following location (in order of preference):
+The script caches the JAR in the following location (in order of preference):
 
 * `$GOOGLE_JAVA_FORMAT_HOME` if `$GOOGLE_JAVA_FORMAT_HOME` is set
 * `$XDG_CACHE_HOME/googlejavaformat` if `$XDG_CACHE_HOME` is set

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 = Functions
 
-The functions need to be copied into an https://docstore.mik.ua/orelly/unix3/upt/ch29_13.htm#upt3-CHP-29-SECT-13.2.2[$FPATH directory].
+Copy the functions into an https://docstore.mik.ua/orelly/unix3/upt/ch29_13.htm#upt3-CHP-29-SECT-13.2.2[$FPATH directory].
 
 [IMPORTANT]
 ====

@@ -5,9 +5,9 @@
 
 {script_url}[This script^] will remove the `$+{container_name}+` container and any unnamed volumes associated with it, i.e., the project's container and volumes.
 
-The container will be stopped before removal.
+The script stops the container before removing it.
 
-The network named `$+{repository}+` will be removed as well.
+The script removes the network named `$+{repository}+` as well.
 
 [NOTE]
 ====

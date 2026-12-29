@@ -11,7 +11,7 @@ The optional third parameter is the https://git-scm.com/docs/git-push#Documentat
 
 [NOTE]
 ====
-The created feature branch will be pushed to the upstream if possible.
+The function pushes the created feature branch to the upstream if possible.
 ====
 
 [TIP]

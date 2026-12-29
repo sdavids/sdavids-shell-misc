@@ -9,11 +9,11 @@ The following parameter is optional:
 
 `d` :: the directory (`$PWD` if not given) containing the key and certificate
 
-On macOS, the CA root certificate will be verified in the "System" keychain also.
+On macOS, the script also verifies the CA root certificate in the "System" keychain.
 
 [IMPORTANT]
 ====
-Ensure that the xref:scripts/cert/create-ca.adoc[certificate authority has been created] and a xref:scripts/cert/create-ca-based-cert.adoc[private key and certificate have been created] before executing this script.
+Ensure that you xref:scripts/cert/create-ca.adoc[created the certificate authority] and xref:scripts/cert/create-ca-based-cert.adoc[created a private key and certificate] before executing this script.
 ====
 
 [TIP]

@@ -7,7 +7,7 @@
 
 [IMPORTANT]
 ====
-You should change the template being used:
+You should change the template the function uses:
 
 .zfunc/repo_new_gh
 [,shell]
@@ -25,7 +25,7 @@ This script uses https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work[Git 
 [NOTE]
 ====
 Sometimes GitHub is slow or you have bad latency.
-In that case, you need to increase the time used to wait between GitHub interactions:
+In that case, increase the wait time between GitHub interactions:
 
 .zfunc/repo_new_gh
 [,shell]

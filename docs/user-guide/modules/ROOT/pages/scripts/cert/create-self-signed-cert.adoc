@@ -9,25 +9,25 @@
 The following parameters are optional:
 
 `c` :: the common name (`localhost` if not given) of the certificate
-`d` :: the directory (`$PWD` if not given) the key and certificate will be created in; will be created if it does not exit
+`d` :: the directory (`$PWD` if not given) where the script creates the key and certificate; the script creates the directory if it does not exist
 `v` :: the lifetime of the certificate in days (range: [1, 24855]; `30` if not given)
 +
 [WARNING]
 ====
-Certificates with a lifetime exceeding 180 days will https://support.apple.com/en-us/103214[not be accepted by the Apple platform] or Safari.
+https://support.apple.com/en-us/103214[Apple platforms] or Safari will not accept certificates with a lifetime exceeding 180 days.
 
 As of March 15, 2029, the maximum lifetime for a certificate will be https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days[47 days].
 ====
 `x` :: do not exit with an error if the key and certificate already exist
 
-On macOS, the certificate will be added to the "login" keychain also.
+On macOS, the script also adds the certificate to the "login" keychain.
 
 [NOTE]
 ====
 The certificate created by this script is useful if
 
 * you do not use mutual TLS
-* the HTTP-client can be configured to ignore self-signed certificates
+* you can configure the HTTP-client to ignore self-signed certificates
 +
 [,console]
 ----
@@ -45,7 +45,7 @@ Chrome and Safari need no further configuration--you should restart your browser
 
 For Firefox, the created certificate has to be <<create-self-signed-cert-firefox,accepted manually>>.
 
-Docker needs to be restarted.
+Restart Docker.
 ====
 
 [IMPORTANT]
@@ -74,7 +74,7 @@ WARNING: /etc/hosts does not have an entry for '127.0.0.1 https.internal'
 
 [WARNING]
 ====
-Both `key.pem` and `cert.pem` https://owasp.org/www-project-devsecops-guideline/latest/01a-Secrets-Management[should not be checked into version control]!
+Do not check `key.pem` and `cert.pem` into https://owasp.org/www-project-devsecops-guideline/latest/01a-Secrets-Management[version control]!
 
 If the given directory is inside a Git working tree, the script will offer to modify the https://git-scm.com/docs/gitignore[.gitignore] file:
 
@@ -156,7 +156,7 @@ image::self-signed-macos.png[]
 [#create-self-signed-cert-firefox]
 === Firefox (MOZILLA_PKIX_ERROR_SELF_SIGNED_CERT)
 
-You need to bypass the https://support.mozilla.org/en-US/kb/error-codes-secure-websites#w_self-signed-certificate[self-signed certificate warning] by clicking on "Advanced" and then "Accept the Risk and Continue":
+Bypass the https://support.mozilla.org/en-US/kb/error-codes-secure-websites#w_self-signed-certificate[self-signed certificate warning] by clicking "Advanced" and then "Accept the Risk and Continue":
 
 image::self-signed-firefox.png[]
 
@@ -238,7 +238,7 @@ $ go run server.go
 * https://man.archlinux.org/man/core/man-pages/sysexits.h.3head[Exit Codes for Programs]
 
 [#create-self-signed-cert-https-nodejs]
-=== NodeJS
+=== Node.js
 
 link:{repo_url}/scripts/cert/js/nodejs/server.mjs[server.mjs]
 

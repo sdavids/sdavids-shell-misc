@@ -13,12 +13,12 @@ The following parameters are optional:
 
 [IMPORTANT]
 ====
-Protected remote branches will not be deleted.
+The script does not delete protected remote branches.
 ====
 
 [WARNING]
 ====
-All other local and remote branches will be irreversibly deleted--be careful, you have been warned!
+The script irreversibly deletes all other local and remote branches--be careful, you have been warned!
 ====
 
 == Usage

@@ -129,7 +129,7 @@ First <<jdk,install a JDK>>.
 
 There are https://gradle.org/install/[multiple options] for installing Gradle.
 
-The recommended way is to https://sdkman.io/install[install via SDKMAN!]:
+The recommended way is to https://sdkman.io/install[install with SDKMAN!]:
 
 [,console]
 ----
@@ -171,7 +171,7 @@ $ brew install hadolint
 
 There are https://whichjdk.com[several different JDKs] and multiple options for installing them.
 
-The https://whichjdk.com/#what-is-the-best-way-to-install-a-jdk-for-local-development[recommended] way is to https://sdkman.io/install[install via SDKMAN!]:
+The https://whichjdk.com/#what-is-the-best-way-to-install-a-jdk-for-local-development[recommended] way is to https://sdkman.io/install[install with SDKMAN!]:
 
 [,console]
 ----

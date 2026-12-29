@@ -5,9 +5,9 @@
 
 {script_url}[This script^] will return the https://git-scm.com/docs/git-rev-parse#Documentation/git-rev-parse.txt---shortltlengthgt[short hash] of the HEAD commit of the checked-out branch of the given Git repository directory (`$PWD` if not given).
 
-The suffix `-dirty` will be appended if the working tree is dirty.
+The script appends the suffix `-dirty` if the working tree is dirty.
 
-The length of the hash can be configured via the optional second parameter (range: [4, 40] for https://git-scm.com/docs/gitrevisions#Documentation/gitrevisions.txt-emltsha1gtemegemdae86e1950b1277e545cee180551750029cfe735ememdae86eem[SHA-1 object names] or [4, 64] for https://git-scm.com/docs/hash-function-transition/#_object_names[SHA-256 object names]); the default is determined by the `core.abbrev` https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreabbrev[Git configuration variable].
+You can configure the length of the hash with the optional second parameter (range: [4, 40] for https://git-scm.com/docs/gitrevisions#Documentation/gitrevisions.txt-emltsha1gtemegemdae86e1950b1277e545cee180551750029cfe735ememdae86eem[SHA-1 object names] or [4, 64] for https://git-scm.com/docs/hash-function-transition/#_object_names[SHA-256 object names]); the `core.abbrev` https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreabbrev[Git configuration variable] determines the default.
 
 [TIP]
 ====

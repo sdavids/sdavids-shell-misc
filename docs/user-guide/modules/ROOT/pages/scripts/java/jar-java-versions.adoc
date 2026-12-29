@@ -5,7 +5,7 @@
 
 {script_url}[This script^] will display the Java and https://javaalmanac.io/bytecode/versions/[class file versions] used by the classes within the given JAR file.
 
-If you use the optional second positive integer parameter (range: [5, n)) only non-matching versions will be displayed and if there is at least one mismatch the exit code will be `100` instead of `0`.
+If you use the optional second positive integer parameter (range: [5, n)), the script displays only non-matching versions, and if there is at least one mismatch, it exits with `100` instead of `0`.
 
 [TIP]
 ====

@@ -5,7 +5,7 @@
 
 {script_url}[This script^] will return the hash of the HEAD commit of the checked-out branch of the given Git repository directory (`$PWD` if not given).
 
-The suffix `-dirty` will be appended if the working tree is dirty.
+The script appends the suffix `-dirty` if the working tree is dirty.
 
 == Usage
 

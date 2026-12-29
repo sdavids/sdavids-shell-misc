@@ -19,7 +19,7 @@ xref:scripts/docker/docker-stop.adoc[]:: stop the container
 [#usage]
 == Usage
 
-The scripts should be copied into a project, e.g.:
+Copy the scripts into a project, e.g.:
 
 [,text]
 ----
@@ -54,9 +54,9 @@ readonly namespace='de.sdavids'
 readonly repository='sdavids-shell-misc'
 ----
 
-The scripts expect the image to be named `$+{namespace}+/$+{repository}+` having a label `$+{label_group}+=$+{repository}+`.
+The scripts expect an image named `$+{namespace}+/$+{repository}+` with the label `$+{label_group}+=$+{repository}+`.
 
-The scripts expect the container to be named `$+{container_name}+`.
+The scripts expect a container named `$+{container_name}+`.
 ====
 
 [TIP]

@@ -5,7 +5,7 @@
 
 {script_url}[This script^] will create a `key=value` file at the given path containing build and source control information.
 
-The given path can either be relative to the base directory (`-d`) or an absolute path—intermediate directories will not be created; if not given `.env` will be used.
+The given path is either relative to the base directory (`-d`) or an absolute path—the script does not create intermediate directories; if you do not give one, the script uses `.env`.
 
 The following parameters are optional:
 
@@ -16,7 +16,7 @@ The following parameters are optional:
 
 [NOTE]
 ====
-The value of `BUILD_ID` is depending on where this script is run:
+The value of `BUILD_ID` depends on where this script is run:
 
 locally:: the current timestamp
 AppVeyor:: the value of the `APPVEYOR_BUILD_ID` https://www.appveyor.com/docs/environment-variables/[environment variable]
@@ -54,12 +54,12 @@ This script will add source control information if the base directory (`-d`) is 
 └── other
 ----
 
--d /tmp:: source control information will not be added
--d /tmp/git_repo:: source control information will be added
--d /tmp/git_repo/src:: source control information will be added
--d /tmp/other:: source control information will not be added
+-d /tmp:: the script does not add source control information
+-d /tmp/git_repo:: the script adds source control information
+-d /tmp/git_repo/src:: the script adds source control information
+-d /tmp/other:: the script does not add source control information
 
-The value of `GIT_COMMIT_ID` is the hash of the HEAD commit of the checked-out branch; the suffix `-next` will be appended if the working tree is dirty.
+The value of `GIT_COMMIT_ID` is the hash of the HEAD commit of the checked-out branch; the script appends the suffix `-next` if the working tree is dirty.
 ====
 
 == Usage

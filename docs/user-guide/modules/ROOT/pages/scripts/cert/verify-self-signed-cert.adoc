@@ -9,7 +9,7 @@ The following parameter is optional:
 
 `d` :: the directory (`$PWD` if not given) containing the key and certificate
 
-On macOS, the certificate will be verified in the "login" keychain also.
+On macOS, the script also verifies the certificate in the "login" keychain.
 
 [TIP]
 ====

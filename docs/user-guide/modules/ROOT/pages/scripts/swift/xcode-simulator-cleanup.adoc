@@ -6,7 +6,7 @@
 {script_url}[This script^] will:
 
 * remove unneeded simulators
-* erases all data of simulator devices
+* erase all data of simulator devices
 
 [NOTE]
 ====

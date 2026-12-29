@@ -3,7 +3,7 @@
 = delete_ca_based_cert
 :script_url: https://github.com/sdavids/sdavids-shell-misc/blob/main/scripts/cert/delete_ca_based_cert.sh
 
-{script_url}[This script^] will delete a private key and a certificate from a certificate authority; the `key.pem` and `cert.pem` files will also be deleted.
+{script_url}[This script^] will delete a private key and a certificate from a certificate authority; the script also deletes the `key.pem` and `cert.pem` files.
 
 The following parameters are optional:
 
@@ -17,12 +17,12 @@ Chrome, Docker, Firefox, and Safari need no further configuration.
 
 [IMPORTANT]
 ====
-Ensure that the xref:scripts/cert/create-ca.adoc[certificate authority has been created] and a xref:scripts/cert/create-ca-based-cert.adoc[private key and certificate have been created] before executing this script.
+Ensure that you xref:scripts/cert/create-ca.adoc[created the certificate authority] and xref:scripts/cert/create-ca-based-cert.adoc[created a private key and certificate] before executing this script.
 ====
 
 [IMPORTANT]
 ====
-This script will not delete additional xref:scripts/cert/copy-ca-based-cert.adoc[copies], i.e., only the private key and certificate in the given directory (`-d`) and the CA will be removed.
+This script will not delete additional xref:scripts/cert/copy-ca-based-cert.adoc[copies], i.e., the script removes only the private key and certificate in the given directory (`-d`) and the CA.
 ====
 
 [TIP]

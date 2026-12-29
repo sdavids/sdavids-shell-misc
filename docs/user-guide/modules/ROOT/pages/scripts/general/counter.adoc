@@ -7,11 +7,11 @@
 
 The optional second positive integer parameter will stop the counter when the current count is equal or larger than the given argument.
 
-Invoking this script will print the current count to stdout unless the counter has been removed.
+This script prints the current count to stdout unless you removed the counter.
 
-The exit code of the script will be `100` when the count has been increased or `0` when the counter has been removed.
+The script exits with `100` after increasing the count or with `0` after removing the counter.
 
-The count is persisted in a file in a temporary directory or `COUNTER_DIR` if set in the environment.
+The script persists the count in a file in a temporary directory, or in `COUNTER_DIR` if you set it in the environment.
 
 == Usage
 

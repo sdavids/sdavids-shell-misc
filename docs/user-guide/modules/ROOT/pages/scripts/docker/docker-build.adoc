@@ -5,20 +5,19 @@
 
 {script_url}[This script^] will build the `$+{namespace}+/$+{repository}+` image, i.e., the project's image.
 
-The following parameters are supported:
+The script supports the following parameters:
 
-`d` :: the path to the https://docs.docker.com/reference/cli/docker/image/build/#file[Dockerfile] (`$PWD/Dockerfile` if not given) to be used
+`d` :: the path to the https://docs.docker.com/reference/cli/docker/image/build/#file[Dockerfile] (`$PWD/Dockerfile` if not given) to use
 `n` :: do not use the cache when building the image
-`p` :: the https://docs.docker.com/reference/cli/docker/buildx/build/#platform[target platform] for the build (the platform of the BuildKit daemon where the build run is used if not given)
-`t` :: one of the two image's https://docs.docker.com/engine/reference/commandline/image_build/#tag[tags] (`local` if not given);
-the image will always be tagged with `latest`
+`p` :: the https://docs.docker.com/reference/cli/docker/buildx/build/#platform[target platform] for the build (the platform of the BuildKit daemon that runs the build, used if not given)
+`t` :: one of the two image's https://docs.docker.com/engine/reference/commandline/image_build/#tag[tags] (`local` if not given); the script always tags the image with `latest`
 
-This script will add the `org.opencontainers.image.revision` label to the image; its value is set via:
+This script adds the `org.opencontainers.image.revision` label to the image; the script sets its value via:
 
 . the value of a specific CI environment variable (e.g., `GITHUB_SHA` or `CI_COMMIT_SHA`)
-. the hash of the HEAD commit of the checked-out branch; the suffix `-next` will be appended if the working tree is dirty.
+. the hash of the HEAD commit of the checked-out branch; the script appends the suffix `-next` if the working tree is dirty.
 
-This script will add the `org.opencontainers.image.created` label to the image with the creation timestamp of the HEAD commit of the checked-out branch as its value; the current time will be used if the working tree is dirty.
+This script adds the `org.opencontainers.image.created` label to the image with the creation timestamp of the HEAD commit of the checked-out branch as its value; the script uses the current time if the working tree is dirty.
 Alternatively, you can use the https://reproducible-builds.org/docs/source-date-epoch/[SOURCE_DATE_EPOCH] environment variable to pass in the timestamp.
 
 [NOTE]

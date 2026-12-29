@@ -23,7 +23,7 @@ This documentation site is built with Antora and hosted on https://docs.github.c
 
 The sources are available at https://github.com/sdavids/sdavids-shell-misc/blob/main/docs/[docs].
 
-The Antora playbook can be accessed at https://github.com/sdavids/sdavids-shell-misc/blob/main/docs/antora-playbook.yml[antora-playbook.yaml].
+You can access the Antora playbook at https://github.com/sdavids/sdavids-shell-misc/blob/main/docs/antora-playbook.yml[antora-playbook.yaml].
 
 The GitHub Action for publishing this documentation site is available at https://github.com/sdavids/sdavids-shell-misc/blob/main/.github/workflows/gh-pages.yaml[gh-pages.yaml].
 ====

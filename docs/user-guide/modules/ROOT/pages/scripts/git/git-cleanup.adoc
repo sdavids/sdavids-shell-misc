@@ -10,18 +10,18 @@
 * cleanup remote branches
 * cleanup unnecessary files and optimize the local repository
 
-The following parameters are supported:
+The script supports the following parameters:
 
 `d` :: the directory (`$PWD` if not given) containing the Git repository to clean
 `e` :: https://git-scm.com/docs/git-reflog#Documentation/git-reflog.txt---expirelttimegt[prune] entries older than the argument; default: `1.month.ago`
-`n` :: Do not clean anything, just show what would be done.
+`n` :: do not clean anything, just show what would be done
 
 [WARNING]
 ====
 This script will remove all untracked files.
 
 [#git-cleanup-untracked-exclusions]
-Sometimes you have untracked files which you do not want to be cleaned up.
+Sometimes you have untracked files that you do not want the script to clean up.
 
 For example:
 
@@ -29,7 +29,7 @@ For example:
 * `\*.crt`, `*.pem` or `*.key` self-signed certificate files
 * IDE metadata
 
-Add them to the https://+git-scm.com/docs/git-clean#Documentation/git-clean.txt--eltpatterngt+[exclusions] to ensure that they will not be removed:
+Add them to the https://+git-scm.com/docs/git-clean#Documentation/git-clean.txt--eltpatterngt+[exclusions] so the script does not remove them:
 
 .scripts/git-cleanup.sh
 [,shell,highlight=2,9]

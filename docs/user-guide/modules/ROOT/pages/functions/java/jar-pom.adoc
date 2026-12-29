@@ -5,7 +5,7 @@
 
 {function_url}[This function^] will display the https://maven.apache.org/guides/introduction/introduction-to-the-pom.html[pom.xml] file of the given https://docs.oracle.com/en/java/javase/25/docs/specs/man/jar.html[JAR] file.
 
-If the given JAR file lacks a `pom.xml` file, no output will be generated, but a non-zero exit code will be set.
+If the given JAR file lacks a `pom.xml` file, the function generates no output but sets a non-zero exit code.
 
 
 == Usage

@@ -12,18 +12,18 @@ The following parameters are optional:
 `f` :: delete the output directory before typesetting
 `n` :: turn caching off
 `o` :: the output directory (`$PWD/build` if not given)
-`s` :: the source the directory (`$PWD/src` if not given)
+`s` :: the source directory (`$PWD/src` if not given)
 
 [NOTE]
 ====
-`*.adoc` files inside directories named `_includes` will not be typeset.
+The script does not typeset `*.adoc` files inside directories named `_includes`.
 
 This is useful for https://docs.asciidoctor.org/asciidoc/latest/directives/include/#when-is-an-include-directive-useful[AsciiDoc includes].
 ====
 
 [NOTE]
 ====
-If you want to use a https://docs.asciidoctor.org/pdf-converter/latest/theme/[custom theme], this script assumes that the theme is called `basic` and in the file `<source directory>/themes/basic-theme.yml`.
+If you want to use a https://docs.asciidoctor.org/pdf-converter/latest/theme/[custom theme], this script assumes a theme named `basic` in the file `<source directory>/themes/basic-theme.yml`.
 
 If you want to use custom fonts, this script assumes that the `ttf`-fonts are found in the `<source directory>/fonts` directory.
 
@@ -149,14 +149,13 @@ $ tree --noreport -a /tmp/example -I src
 <5> the custom theme uses the custom fonts
 <6> PlantUML uses a custom font
 <7> a document with a https://docs.asciidoctor.org/diagram-extension/latest/diagram_types/plantuml/[PlantUML diagram]
-<8> notice there is no `footer.pdf` in an `_includes` directory
+<8> notice that there is no `footer.pdf` in an `_includes` directory
 <9> the files of the https://docs.asciidoctor.org/diagram-extension/latest/generate/#diagram_caching[diagram cache]
-<10> the output directory has been cleaned (`-f`) and no files for the cache have been created (`-n`)
+<10> the script cleaned the output directory (`-f`) and created no cache files (`-n`)
 
 == Example
 
-{main_adoc_url}[main.adoc],
-{basic_theme_url}[basic-theme.yml]
+{main_adoc_url}[main.adoc], {basic_theme_url}[basic-theme.yml]
 
 [,console]
 ----
