@@ -125,7 +125,9 @@ jobs:
         # yamllint disable rule:line-length
         run: |
           shfmt --diff --indent 2 --case-indent --binary-next-line --simplify .
-          find zfunc -type f -exec shfmt --diff --indent 2 --case-indent --binary-next-line --simplify {} \;
+          # zfunc files are zsh and have no shebang, so shfmt's directory walk
+          # skips them; check them explicitly with the zsh dialect
+          find zfunc -type f -exec shfmt --diff --indent 2 --case-indent --binary-next-line --simplify -ln zsh {} \;
       - if: steps.changes.outputs.sh == 'true'
         name: Lint shell scripts
         run: |
