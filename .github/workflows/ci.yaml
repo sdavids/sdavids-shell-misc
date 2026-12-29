@@ -41,6 +41,8 @@ jobs:
           # yamllint disable-line rule:line-length
           key: pipx-${{ runner.os }}-
           restore-keys: pipx-${{ runner.os }}-
+      - name: Add $HOME/.local/bin to GITHUB_PATH
+        run: echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
       - name: Classify changes
         # https://github.com/dorny/paths-filter/releases
         # yamllint disable-line rule:line-length
