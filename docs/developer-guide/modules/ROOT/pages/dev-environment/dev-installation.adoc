@@ -144,11 +144,11 @@ First <<jdk,install a JDK>>.
 
 There are https://gradle.org/install/[multiple options] for installing Gradle.
 
-The recommended way is to https://sdkman.io/install[install with SDKMAN!]:
+The recommended way is to use <<mise>>:
 
 [,console]
 ----
-$ sdk install gradle
+$ mise use --global gradle@latest
 ----
 
 [#gzip]
@@ -186,16 +186,16 @@ $ brew install hadolint
 
 There are https://whichjdk.com[several different JDKs] and multiple options for installing them.
 
-The https://whichjdk.com/#what-is-the-best-way-to-install-a-jdk-for-local-development[recommended] way is to https://sdkman.io/install[install with SDKMAN!]:
+The recommended way is to use <<mise>>:
 
 [,console]
 ----
-$ sdk install java
+$ mise use --global java@temurin-25
 ----
 
 === More Information
 
-https://sdkman.io/jdks[SDKMAN JDKs]
+https://mise.jdx.dev/lang/java.html[mise Java]
 
 [#jpegoptim]
 == jpegoptim
