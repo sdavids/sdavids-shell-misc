@@ -22,6 +22,9 @@ jobs:
       contents: read
       pages: write
       id-token: write
+    env:
+      # https://docs.antora.org/antora/latest/whats-new/
+      ANTORA_VERSION: 3.2.3
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -61,12 +64,11 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.npm
-          key: npm-${{ runner.os }}-antora-3.2.3
+          key: npm-${{ runner.os }}-antora-${ANTORA_VERSION}
           restore-keys: npm-${{ runner.os }}-antora-
       - if: steps.changes.outputs.docs == 'true'
         name: Install Antora
-        # https://docs.antora.org/antora/latest/whats-new/
-        run: npm install antora@3.2.3
+        run: npm install "antora@${ANTORA_VERSION}"
       - if: steps.changes.outputs.docs == 'true'
         name: Generate Site
         run: npx antora docs/antora-playbook.yml
