@@ -36,6 +36,8 @@ jobs:
       SHELLCHECK_VERSION: 0.12.0
       # yamllint disable-line rule:line-length
       SHELLCHECK_SHA256: 28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754
+      # https://github.com/mvdan/sh/releases
+      SHFMT_VERSION: 3.15.0
       # https://github.com/adrienverge/yamllint/releases
       YAMLLINT_VERSION: 1.38.0
       # a manual dispatch has no base commit for paths-filter to compare
@@ -134,8 +136,7 @@ jobs:
         # yamllint disable-line rule:line-length
         uses: mfinelli/setup-shfmt@3322b7e3451eefe35e3b34bc5f22218f232096f2 # v5.0.0
         with:
-          # https://github.com/mvdan/sh/releases
-          shfmt-version: 3.15.0
+          shfmt-version: ${{ env.SHFMT_VERSION }}
       - if: env.RUN_ALL == 'true' || steps.changes.outputs.sh == 'true'
         name: Check shell script formatting
         # yamllint disable rule:line-length
