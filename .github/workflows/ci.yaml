@@ -21,6 +21,8 @@ jobs:
     permissions:
       contents: read
     env:
+      # align versions with mise.toml
+      #
       # https://github.com/reteps/dockerfmt/releases
       DOCKERFMT_VERSION: 1.0.0
       # https://github.com/hadolint/hadolint/releases

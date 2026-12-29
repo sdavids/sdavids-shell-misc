@@ -231,6 +231,31 @@ $ sudo apt-get install jq
 $ brew install jq
 ----
 
+[#mise]
+== mise
+
+=== Linux
+
+[,console]
+----
+$ curl https://mise.run | sh
+----
+
+=== Mac
+
+[,console]
+----
+$ brew install mise
+----
+
+After installing mise, trust and activate the repository's tool versions:
+
+[,console]
+----
+$ mise trust
+$ mise install
+----
+
 [#node-version-manager]
 == Node Version Manager
 
