@@ -232,6 +232,20 @@ $ sudo apt-get install jq
 $ brew install jq
 ----
 
+[#maven]
+== Maven
+
+First <<jdk,install a JDK>>.
+
+There are https://maven.apache.org/install.html[multiple options] for installing Maven.
+
+The recommended way is to use <<mise>>:
+
+[,console]
+----
+$ mise use --global maven@latest
+----
+
 [#mise]
 == mise
 

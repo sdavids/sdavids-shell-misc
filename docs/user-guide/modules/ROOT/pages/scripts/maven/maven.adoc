@@ -1,0 +1,7 @@
+// SPDX-FileCopyrightText: © 2026 Sebastian Davids <sdavids@gmx.de>
+// SPDX-License-Identifier: Apache-2.0
+= Maven
+
+This section contains scripts related to https://maven.apache.org[Maven]:
+
+xref:scripts/maven/check-reproducible-build-maven.adoc[]:: check whether a Maven build produces reproducible JARs

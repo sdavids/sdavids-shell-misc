@@ -1,0 +1,72 @@
+// SPDX-FileCopyrightText: © 2026 Sebastian Davids <sdavids@gmx.de>
+// SPDX-License-Identifier: Apache-2.0
+= check_reproducible_build_maven
+:script_url: https://github.com/sdavids/sdavids-shell-misc/blob/main/scripts/maven/check_reproducible_build_maven.sh
+
+{script_url}[This script^] will check whether the https://maven.apache.org[Maven build] in the given directory (`$PWD` if not given) produces https://reproducible-builds.org/[reproducible] JARs.
+
+In the case of a non-reproducible build, the output of this script will show the affected JARs:
+
+[,text]
+----
+[WARNING] size mismatch doxia-module-markdown-1.9.1.jar: investigate with diffoscope doxia-module-markdown-1.9.1.jar doxia-module-markdown/target/doxia-module-markdown-1.9.1.jar
+...
+[WARNING] Reproducible Build output summary: 39 files ok, 18 different
+----
+
+[TIP]
+====
+You can investigate the differences with https://diffoscope.org[diffoscope].
+====
+
+[TIP]
+====
+Copy the script into your Maven project:
+
+[,text]
+----
+.
+├── scripts
+│   └── check_reproducible_build_maven.sh
+└── mvnw
+----
+
+[,console]
+----
+$ scripts/check_reproducible_build_maven.sh
+----
+====
+
+[TIP]
+====
+Enable https://maven.apache.org/guides/mini/guide-reproducible-builds.html#_configuring_for_reproducible_builds[Reproducible Builds mode] in your `pom.xml` by setting the `project.build.outputTimestamp` property:
+
+.pom.xml
+[,xml]
+----
+<properties>
+  <project.build.outputTimestamp>2026-01-01T00:00:00Z</project.build.outputTimestamp>
+</properties>
+----
+
+Note that starting with Maven 3.10.0 and 4.0.0-beta-5, Reproducible Builds mode is active by default.
+====
+
+== Usage
+
+[,console]
+----
+$ scripts/maven/check_reproducible_build_maven.sh
+$ scripts/maven/check_reproducible_build_maven.sh /tmp/example
+----
+
+== Prerequisites
+
+* xref:developer-guide::dev-environment/dev-installation.adoc#jdk[JDK]
+* https://maven.apache.org/wrapper/[Maven Wrapper] (`mvnw`) in the project, or xref:developer-guide::dev-environment/dev-installation.adoc#maven[Maven] (`mvn`) on the `PATH`
+
+== More Information
+
+* https://maven.apache.org/guides/mini/guide-reproducible-builds.html[Configuring for Reproducible Builds]
+* https://reproducible-builds.org[Reproducible builds]
+* https://reproducible-builds.org/docs/jvm/[Reproducible builds - JVM]
