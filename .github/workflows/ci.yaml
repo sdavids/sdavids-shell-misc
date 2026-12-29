@@ -17,6 +17,7 @@ jobs:
   lint:
     # https://github.com/actions/runner-images
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     permissions:
       contents: read
     env:
