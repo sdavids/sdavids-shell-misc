@@ -23,6 +23,8 @@ jobs:
     env:
       # https://github.com/reteps/dockerfmt/releases
       DOCKERFMT_VERSION: 1.0.0
+      # https://github.com/hadolint/hadolint/releases
+      HADOLINT_VERSION: 2.19.0
       # https://github.com/fsfe/reuse-tool/releases
       REUSE_VERSION: 6.3.0
       # https://github.com/koalaman/shellcheck/releases
@@ -168,9 +170,27 @@ jobs:
           find . -type f -name Dockerfile -not -path './.git/*' -print0 |
             xargs -0 -r dockerfmt --check
       - if: steps.changes.outputs.Dockerfile == 'true'
-        name: Lint Dockerfile
-        # https://github.com/hadolint/hadolint-action/releases
+        name: Cache hadolint
+        # https://github.com/actions/cache/releases
         # yamllint disable-line rule:line-length
-        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          dockerfile: '**/Dockerfile'
+          path: ~/.cache/hadolint-v${{ env.HADOLINT_VERSION }}
+          key: hadolint-${{ runner.os }}-v${{ env.HADOLINT_VERSION }}
+      - if: steps.changes.outputs.Dockerfile == 'true'
+        name: Ensure hadolint is installed
+        run: |
+          cache_dir="${HOME}/.cache/hadolint-v${HADOLINT_VERSION}"
+          mkdir --parents "${cache_dir}"
+          if [ ! -f "${cache_dir}/hadolint" ]; then
+            curl --fail --silent --show-error --location --retry 5 \
+              --output "${cache_dir}/hadolint" \
+              "https://github.com/hadolint/hadolint/releases/download/v${HADOLINT_VERSION}/hadolint-linux-x86_64"
+          fi
+          install "${cache_dir}/hadolint" "${HOME}/.local/bin/"
+          hadolint --version
+      - if: steps.changes.outputs.Dockerfile == 'true'
+        name: Lint Dockerfile
+        run: |
+          find . -type f -name Dockerfile -not -path './.git/*' -print0 |
+            xargs -0 -r hadolint
