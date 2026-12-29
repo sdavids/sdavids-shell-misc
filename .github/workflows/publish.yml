@@ -52,6 +52,15 @@ jobs:
           # https://nodejs.org/en/about/previous-releases#looking-for-the-latest-release-of-a-version-branch
           node-version: 26.15.1
       - if: steps.changes.outputs.docs == 'true'
+        name: Cache npm
+        # https://github.com/actions/cache/releases
+        # yamllint disable-line rule:line-length
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-antora-3.2.3
+          restore-keys: npm-${{ runner.os }}-antora-
+      - if: steps.changes.outputs.docs == 'true'
         name: Install Antora
         # https://docs.antora.org/antora/latest/whats-new/
         run: npm install antora@3.2.3
