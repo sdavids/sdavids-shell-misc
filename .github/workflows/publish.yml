@@ -12,7 +12,6 @@ on: # yamllint disable-line rule:truthy
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 permissions: {}
 jobs:
   build:
