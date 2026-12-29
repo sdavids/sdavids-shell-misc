@@ -28,6 +28,11 @@ fi
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
+if [ ! -f .githooks/lint ]; then
+  echo 'ERROR: .githooks/lint is missing; restore it with: git checkout -- .githooks' >&2
+  exit 2
+fi
+
 . .githooks/lint
 
 lint
