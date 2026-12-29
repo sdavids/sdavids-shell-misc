@@ -128,7 +128,8 @@ $ scripts/gradle/check_reproducible_build_gradle.sh /tmp/example
 
 == Prerequisites
 
-* xref:developer-guide::dev-environment/dev-installation.adoc#gradle[Gradle]
+* xref:developer-guide::dev-environment/dev-installation.adoc#jdk[JDK]
+* https://docs.gradle.org/current/userguide/gradle_wrapper.html[Gradle Wrapper] (`gradlew`) in the project, or xref:developer-guide::dev-environment/dev-installation.adoc#gradle[Gradle] (`gradle`) on the `PATH`
 
 == More Information
 

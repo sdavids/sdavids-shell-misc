@@ -12,12 +12,22 @@ if [ ! -d "${base_dir}" ]; then
   exit 1
 fi
 
+if [ -x "${base_dir}/gradlew" ]; then
+  gradle_cmd='./gradlew'
+elif command -v gradle >/dev/null 2>&1; then
+  gradle_cmd='gradle'
+else
+  printf "Neither the Gradle Wrapper '%s/gradlew' nor 'gradle' could be found.\n" "${base_dir}" >&2
+  exit 2
+fi
+readonly gradle_cmd
+
 # https://reproducible-builds.org/docs/source-date-epoch/
 SOURCE_DATE_EPOCH=$(date +%s)
 export SOURCE_DATE_EPOCH
 
 build_and_checksums() {
-  ./gradlew \
+  "${gradle_cmd}" \
     --quiet \
     --configuration-cache \
     --no-build-cache \
