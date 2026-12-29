@@ -109,6 +109,7 @@
 *** xref:functions/general/ls-extensions.adoc[]
 ** xref:functions/git/git.adoc[]
 *** xref:functions/git/git-new-feature.adoc[]
+*** xref:functions/git/git-root.adoc[]
 *** xref:functions/git/ls-extensions-git.adoc[]
 ** xref:functions/gh/gh.adoc[]
 *** xref:functions/gh/repo-new-gh.adoc[]

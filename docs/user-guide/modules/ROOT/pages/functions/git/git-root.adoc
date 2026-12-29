@@ -1,0 +1,26 @@
+// SPDX-FileCopyrightText: © 2026 Sebastian Davids <sdavids@gmx.de>
+// SPDX-License-Identifier: Apache-2.0
+= git_root
+:function_url: https://github.com/sdavids/sdavids-shell-misc/blob/main/zfunc/git_root
+
+{function_url}[This function^] will change the current directory to the root of the enclosing Git repository.
+
+[TIP]
+====
+Use this function to quickly get back to the repository root from any subdirectory.
+====
+
+== Usage
+
+[,console]
+----
+$ pwd
+/tmp/example/sub/dir
+$ git_root
+$ pwd
+/tmp/example
+----
+
+== More Information
+
+* https://git-scm.com/docs/git-rev-parse[git-rev-parse]
