@@ -13,7 +13,7 @@
 #   lint
 #
 # The tools below need to be in $PATH. If a tool is missing, its checks are
-# skipped silently.
+# skipped with a warning.
 
 # hadolint needs to be in $PATH
 # https://github.com/hadolint/hadolint
@@ -69,6 +69,8 @@ lint() {
     unset diff
 
     set -e
+  else
+    echo 'WARNING: shfmt not found in PATH, skipping shell script formatting checks' >&2
   fi
 
   if command -v shellcheck >/dev/null 2>&1; then
@@ -78,20 +80,28 @@ lint() {
     { find scripts -type f -name '*.sh' -print0 | xargs -0 -r shellcheck -x; } >&2
 
     { find .githooks zfunc -type f -print0 | xargs -0 -r shellcheck -x; } >&2
+  else
+    echo 'WARNING: shellcheck not found in PATH, skipping shell script linting' >&2
   fi
 
   if command -v yamllint >/dev/null 2>&1; then
     # https://yamllint.readthedocs.io/en/stable/quickstart.html#running-yamllint
     yamllint --strict . >&2
+  else
+    echo 'WARNING: yamllint not found in PATH, skipping YAML linting' >&2
   fi
 
   if command -v hadolint >/dev/null 2>&1; then
     # https://github.com/hadolint/hadolint#cli
     hadolint scripts/docker/Dockerfile >&2
+  else
+    echo 'WARNING: hadolint not found in PATH, skipping Dockerfile linting' >&2
   fi
 
   if command -v dockerfmt >/dev/null 2>&1; then
     # https://github.com/reteps/dockerfmt
     dockerfmt --check scripts/docker/Dockerfile >&2
+  else
+    echo 'WARNING: dockerfmt not found in PATH, skipping Dockerfile formatting check' >&2
   fi
 }
