@@ -70,6 +70,7 @@ jobs:
             sh:
               - '**.sh'
               - 'zfunc/**'
+              - '.githooks/**'
             yaml:
               - '**.yaml'
             workflows:
@@ -126,13 +127,16 @@ jobs:
         run: |
           shfmt --diff --indent 2 --case-indent --binary-next-line --simplify .
           # zfunc files are zsh and have no shebang, so shfmt's directory walk
-          # skips them; check them explicitly with the zsh dialect
-          find zfunc -type f -exec shfmt --diff --indent 2 --case-indent --binary-next-line --simplify -ln zsh {} \;
+          # skips them; check them explicitly with the zsh dialect like the
+          # Git hooks in .githooks/lint do
+          find zfunc -type f -print0 | xargs -0 -r -L1 shfmt --diff --indent 2 --case-indent --binary-next-line --simplify -ln zsh
       - if: steps.changes.outputs.sh == 'true'
         name: Lint shell scripts
         run: |
-          find scripts -type f -name '*.sh' -exec shellcheck {} \;
-          find zfunc -type f -exec shellcheck {} \;
+          # -x makes shellcheck follow sourced files; same targets and flags
+          # as the Git hooks in .githooks/lint
+          find scripts -type f -name '*.sh' -print0 | xargs -0 -r shellcheck -x
+          find .githooks zfunc -type f -print0 | xargs -0 -r shellcheck -x
       - if: steps.changes.outputs.yaml == 'true'
         name: Lint YAML files
         run: yamllint --strict .
@@ -161,8 +165,8 @@ jobs:
       - if: steps.changes.outputs.Dockerfile == 'true'
         name: Check Dockerfile formatting
         run: |
-          find . -type f -name Dockerfile -not -path './.git/*' \
-            -exec dockerfmt --check {} \;
+          find . -type f -name Dockerfile -not -path './.git/*' -print0 |
+            xargs -0 -r dockerfmt --check
       - if: steps.changes.outputs.Dockerfile == 'true'
         name: Lint Dockerfile
         # https://github.com/hadolint/hadolint-action/releases
