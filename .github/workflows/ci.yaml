@@ -19,6 +19,11 @@ jobs:
     runs-on: ubuntu-26.04
     permissions:
       contents: read
+    env:
+      # https://github.com/koalaman/shellcheck/releases
+      SHELLCHECK_VERSION: 0.12.0
+      # https://github.com/adrienverge/yamllint/releases
+      YAMLLINT_VERSION: 1.38.0
     steps:
       - name: Checkout
         # https://github.com/actions/checkout/releases
@@ -39,7 +44,7 @@ jobs:
             ~/.local/bin
             ~/.local/share/pipx
           # yamllint disable-line rule:line-length
-          key: pipx-${{ runner.os }}-
+          key: pipx-${{ runner.os }}-${{ env.YAMLLINT_VERSION }}
           restore-keys: pipx-${{ runner.os }}-
       - name: Add $HOME/.local/bin to GITHUB_PATH
         run: echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
@@ -66,6 +71,35 @@ jobs:
         # https://github.com/reviewdog/action-actionlint/releases
         # yamllint disable-line rule:line-length
         uses: reviewdog/action-actionlint@d45c560fb3782db3d1dfa463ee1922f9ece3efa5 # v1.85.3
+      - if: steps.changes.outputs.sh == 'true'
+        name: Cache shellcheck
+        # https://github.com/actions/cache/releases
+        # yamllint disable-line rule:line-length
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/shellcheck-v${{ env.SHELLCHECK_VERSION }}
+          key: shellcheck-${{ runner.os }}-v${{ env.SHELLCHECK_VERSION }}
+      - if: steps.changes.outputs.sh == 'true'
+        name: Ensure shellcheck is installed
+        run: |
+          cache_dir="${HOME}/.cache/shellcheck-v${SHELLCHECK_VERSION}"
+          mkdir --parents "${cache_dir}"
+          if [ ! -f "${cache_dir}/shellcheck" ]; then
+            curl --fail --silent --show-error --location --retry 5 \
+              --output shellcheck.tar.xz \
+              "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+            # strip the tarball's top-level directory into the cache dir
+            tar --extract --xz --file shellcheck.tar.xz \
+              --directory="${cache_dir}" \
+              --strip-components=1
+          fi
+          install "${cache_dir}/shellcheck" "${HOME}/.local/bin/"
+          shellcheck --version
+      - if: steps.changes.outputs.yaml == 'true'
+        name: Ensure yamllint is installed
+        run: |
+          pipx install "yamllint==${YAMLLINT_VERSION}"
+          yamllint --version
       - if: steps.changes.outputs.sh == 'true'
         name: Ensure shfmt is installed
         # https://github.com/mfinelli/setup-shfmt/releases
