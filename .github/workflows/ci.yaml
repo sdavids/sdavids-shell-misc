@@ -38,6 +38,9 @@ jobs:
       SHELLCHECK_SHA256: 28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754
       # https://github.com/adrienverge/yamllint/releases
       YAMLLINT_VERSION: 1.38.0
+      # a manual dispatch has no base commit for paths-filter to compare
+      # against, so run every check on workflow_dispatch
+      RUN_ALL: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
       - name: Checkout
         # https://github.com/actions/checkout/releases
@@ -69,7 +72,8 @@ jobs:
         run: |
           pipx install "reuse==${REUSE_VERSION}"
           reuse lint
-      - name: Classify changes
+      - if: github.event_name != 'workflow_dispatch'
+        name: Classify changes
         # https://github.com/dorny/paths-filter/releases
         # yamllint disable-line rule:line-length
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
@@ -88,12 +92,12 @@ jobs:
             Dockerfile:
               - '.hadolint.yaml'
               - '**/Dockerfile'
-      - if: steps.changes.outputs.workflows == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.workflows == 'true'
         name: Lint workflows
         # https://github.com/reviewdog/action-actionlint/releases
         # yamllint disable-line rule:line-length
         uses: reviewdog/action-actionlint@d45c560fb3782db3d1dfa463ee1922f9ece3efa5 # v1.85.3
-      - if: steps.changes.outputs.sh == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.sh == 'true'
         name: Cache shellcheck
         # https://github.com/actions/cache/releases
         # yamllint disable-line rule:line-length
@@ -101,7 +105,7 @@ jobs:
         with:
           path: ~/.cache/shellcheck-v${{ env.SHELLCHECK_VERSION }}
           key: shellcheck-${{ runner.os }}-v${{ env.SHELLCHECK_VERSION }}
-      - if: steps.changes.outputs.sh == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.sh == 'true'
         name: Ensure shellcheck is installed
         run: |
           cache_dir="${HOME}/.cache/shellcheck-v${SHELLCHECK_VERSION}"
@@ -119,12 +123,12 @@ jobs:
           fi
           install "${cache_dir}/shellcheck" "${HOME}/.local/bin/"
           shellcheck --version
-      - if: steps.changes.outputs.yaml == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.yaml == 'true'
         name: Ensure yamllint is installed
         run: |
           pipx install "yamllint==${YAMLLINT_VERSION}"
           yamllint --version
-      - if: steps.changes.outputs.sh == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.sh == 'true'
         name: Ensure shfmt is installed
         # https://github.com/mfinelli/setup-shfmt/releases
         # yamllint disable-line rule:line-length
@@ -132,7 +136,7 @@ jobs:
         with:
           # https://github.com/mvdan/sh/releases
           shfmt-version: 3.15.0
-      - if: steps.changes.outputs.sh == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.sh == 'true'
         name: Check shell script formatting
         # yamllint disable rule:line-length
         run: |
@@ -141,17 +145,17 @@ jobs:
           # skips them; check them explicitly with the zsh dialect like the
           # Git hooks in .githooks/lint do
           find zfunc -type f -print0 | xargs -0 -r -L1 shfmt --diff --indent 2 --case-indent --binary-next-line --simplify -ln zsh
-      - if: steps.changes.outputs.sh == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.sh == 'true'
         name: Lint shell scripts
         run: |
           # -x makes shellcheck follow sourced files; same targets and flags
           # as the Git hooks in .githooks/lint
           find scripts -type f -name '*.sh' -print0 | xargs -0 -r shellcheck -x
           find .githooks zfunc -type f -print0 | xargs -0 -r shellcheck -x
-      - if: steps.changes.outputs.yaml == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.yaml == 'true'
         name: Lint YAML files
         run: yamllint --strict .
-      - if: steps.changes.outputs.Dockerfile == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.Dockerfile == 'true'
         name: Cache dockerfmt
         # https://github.com/actions/cache/releases
         # yamllint disable-line rule:line-length
@@ -159,7 +163,7 @@ jobs:
         with:
           path: ~/.cache/dockerfmt-v${{ env.DOCKERFMT_VERSION }}
           key: dockerfmt-${{ runner.os }}-v${{ env.DOCKERFMT_VERSION }}
-      - if: steps.changes.outputs.Dockerfile == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.Dockerfile == 'true'
         name: Ensure dockerfmt is installed
         run: |
           cache_dir="${HOME}/.cache/dockerfmt-v${DOCKERFMT_VERSION}"
@@ -174,12 +178,12 @@ jobs:
           fi
           install "${cache_dir}/dockerfmt" "${HOME}/.local/bin/"
           dockerfmt version
-      - if: steps.changes.outputs.Dockerfile == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.Dockerfile == 'true'
         name: Check Dockerfile formatting
         run: |
           find . -type f -name Dockerfile -not -path './.git/*' -print0 |
             xargs -0 -r dockerfmt --check
-      - if: steps.changes.outputs.Dockerfile == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.Dockerfile == 'true'
         name: Cache hadolint
         # https://github.com/actions/cache/releases
         # yamllint disable-line rule:line-length
@@ -187,7 +191,7 @@ jobs:
         with:
           path: ~/.cache/hadolint-v${{ env.HADOLINT_VERSION }}
           key: hadolint-${{ runner.os }}-v${{ env.HADOLINT_VERSION }}
-      - if: steps.changes.outputs.Dockerfile == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.Dockerfile == 'true'
         name: Ensure hadolint is installed
         run: |
           cache_dir="${HOME}/.cache/hadolint-v${HADOLINT_VERSION}"
@@ -201,7 +205,7 @@ jobs:
           fi
           install "${cache_dir}/hadolint" "${HOME}/.local/bin/"
           hadolint --version
-      - if: steps.changes.outputs.Dockerfile == 'true'
+      - if: env.RUN_ALL == 'true' || steps.changes.outputs.Dockerfile == 'true'
         name: Lint Dockerfile
         run: |
           find . -type f -name Dockerfile -not -path './.git/*' -print0 |
