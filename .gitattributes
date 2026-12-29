@@ -12,6 +12,9 @@
 *.adoc linguist-documentation
 *.sh diff=bash
 
-*.png binary -eol -whitespace
+*.jar binary -eol -whitespace
+*.jpg binary -eol -whitespace
 *.pdf binary -eol -whitespace
+*.png binary -eol -whitespace
+*.ttf binary -eol -whitespace
 *.woff2 binary -eol -whitespace
