@@ -13,3 +13,4 @@ xref:scripts/general/loop.adoc[]:: call a script repeatedly
 xref:scripts/general/shellscript-check.adoc[]:: shellcheck `*.sh` files in the given directory
 xref:scripts/general/shellscript-format.adoc[]:: format the shell script sources in the given directory
 xref:scripts/general/shellscript-format-check.adoc[]:: check the formatting of shell script sources in the given directory
+xref:scripts/general/wait-for-file.adoc[]:: wait for a given file to exist

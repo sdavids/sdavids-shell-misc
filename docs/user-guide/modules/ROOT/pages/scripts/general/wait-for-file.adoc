@@ -1,0 +1,50 @@
+// SPDX-FileCopyrightText: © 2026 Sebastian Davids <sdavids@gmx.de>
+// SPDX-License-Identifier: Apache-2.0
+= wait_for_file
+:script_url: https://github.com/sdavids/sdavids-shell-misc/blob/main/scripts/general/wait_for_file.sh
+
+{script_url}[This script^] waits for the given file to exist.
+
+The script uses https://emcrisostomo.github.io/fswatch/index.html[fswatch] if available, otherwise https://github.com/inotify-tools/inotify-tools[inotifywait] (Linux), otherwise a busy wait via `sleep`.
+
+The script requires the following parameter:
+
+`f` :: the file to wait for
+
+The following parameter is optional:
+
+`t` :: stop waiting after the given number of seconds; if the file does not appear within the timeout, the script exits with `1`
+
+[NOTE]
+====
+Neither fswatch nor inotifywait can watch a path that does not exist yet, so the script watches the parent directory of the file and re-checks the file after every event.
+
+If the file already exists, the script exits immediately with `0`.
+====
+
+== Usage
+
+[,console]
+----
+$ touch some-file
+$ scripts/general/wait_for_file.sh -f some-file
+$ echo $?
+0
+
+$ rm some-file
+$ (sleep 5; touch some-file) &
+$ scripts/general/wait_for_file.sh -f some-file
+$ echo $?
+0
+
+$ scripts/general/wait_for_file.sh -f missing-file -t 10
+The file 'missing-file' did not appear within 10 seconds.
+$ echo $?
+1
+----
+
+== More Information
+
+* https://emcrisostomo.github.io/fswatch/index.html[fswatch]
+* https://github.com/inotify-tools/inotify-tools[inotify-tools]
+* https://en.wikipedia.org/wiki/Busy_waiting[Busy waiting]
