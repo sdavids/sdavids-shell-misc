@@ -67,4 +67,4 @@ jobs:
         # yamllint disable-line rule:line-length
         uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
         with:
-          dockerfile: scripts/docker/Dockerfile
+          dockerfile: '**/Dockerfile'
