@@ -1,0 +1,10 @@
+---
+# SPDX-FileCopyrightText: © 2026 Sebastian Davids <sdavids@gmx.de>
+# SPDX-License-Identifier: Apache-2.0
+
+# https://github.com/rhysd/actionlint/blob/v1.7.12/docs/config.md
+# The ubuntu-26.04 label is not yet known to actionlint.
+# https://github.com/rhysd/actionlint/issues/682
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
