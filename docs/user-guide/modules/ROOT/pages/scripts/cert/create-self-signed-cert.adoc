@@ -276,10 +276,10 @@ $ KEYSTORE_PATH=keystore.jks KEYSTORE_PASS=changeit java Server.java
 
 ==== More Information
 
-* https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/module-summary.html[Module jdk.httpserver]
-* https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/package-summary.html[Package com.sun.net.httpserver]
-* https://docs.oracle.com/en/java/javase/21/docs/specs/man/keytool.html#commands-for-importing-contents-from-another-keystore[keytool - Commands for Importing Contents from Another Keystore]
-* https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html[Virtual Threads]
+* https://docs.oracle.com/en/java/javase/25/docs/api/jdk.httpserver/module-summary.html[Module jdk.httpserver]
+* https://docs.oracle.com/en/java/javase/25/docs/api/jdk.httpserver/com/sun/net/httpserver/package-summary.html[Package com.sun.net.httpserver]
+* https://docs.oracle.com/en/java/javase/25/docs/specs/man/keytool.html#commands-for-importing-contents-from-another-keystore[keytool - Commands for Importing Contents from Another Keystore]
+* https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html[Virtual Threads]
 
 [#create-self-signed-cert-https-spring-boot]
 === Spring Boot

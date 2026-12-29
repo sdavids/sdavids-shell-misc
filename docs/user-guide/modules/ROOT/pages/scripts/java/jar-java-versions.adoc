@@ -9,7 +9,7 @@ If you use the optional second positive integer parameter (range: [5, n)) only n
 
 [TIP]
 ====
-This script is useful to verify that you have not inadvertently forgotten the https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html#option-release[release] option while building your classes if you want to target a specific Java version.
+This script is useful to verify that you have not inadvertently forgotten the https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#option-release[release] option while building your classes if you want to target a specific Java version.
 ====
 
 == Usage
