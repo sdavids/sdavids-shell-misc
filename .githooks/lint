@@ -29,6 +29,13 @@
 #   Linux:
 #     https://github.com/reteps/dockerfmt/releases
 
+# reuse needs to be in $PATH
+# https://github.com/fsfe/reuse-tool
+#   Mac:
+#     brew install reuse
+#   Linux:
+#     pipx install reuse
+
 # _shellcheck needs to be in $PATH
 # https://www.shellcheck.net
 #   Mac:
@@ -105,5 +112,17 @@ lint() {
       | xargs -0 -r dockerfmt --check; } >&2
   else
     echo 'WARNING: dockerfmt not found in PATH, skipping Dockerfile formatting check' >&2
+  fi
+
+  if command -v reuse >/dev/null 2>&1; then
+    # https://github.com/fsfe/reuse-tool#reuse-lint
+    # --quiet suppresses the per-file summary on success; on failure, run
+    # again without --quiet to print the violation report
+    if ! reuse lint --quiet; then
+      reuse lint >&2
+      exit 1
+    fi
+  else
+    echo 'WARNING: reuse not found in PATH, skipping REUSE compliance check' >&2
   fi
 }
