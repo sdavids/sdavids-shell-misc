@@ -10,6 +10,7 @@
 :nvm-install-url: https://github.com/nvm-sh/nvm#installing-and-updating
 :oxipng-install-url: https://github.com/shssoichiro/oxipng/issues/69
 :pnpm-install-url: https://pnpm.io/installation
+:reuse-install-url: https://github.com/fsfe/reuse-tool#installation
 
 [#brotli]
 == brotli
@@ -382,6 +383,20 @@ $ sudo apt-get install qpdf
 [,console]
 ----
 $ brew install qpdf
+----
+
+[#reuse]
+== reuse
+
+=== Linux
+
+Install {reuse-install-url}[reuse].
+
+=== Mac
+
+[,console]
+----
+$ brew install reuse
 ----
 
 [#shellcheck]
