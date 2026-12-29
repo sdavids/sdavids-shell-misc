@@ -21,6 +21,8 @@ jobs:
     permissions:
       contents: read
     env:
+      # https://github.com/fsfe/reuse-tool/releases
+      REUSE_VERSION: 6.3.0
       # https://github.com/koalaman/shellcheck/releases
       SHELLCHECK_VERSION: 0.12.0
       # https://github.com/adrienverge/yamllint/releases
@@ -45,10 +47,15 @@ jobs:
             ~/.local/bin
             ~/.local/share/pipx
           # yamllint disable-line rule:line-length
-          key: pipx-${{ runner.os }}-${{ env.YAMLLINT_VERSION }}
+          key: pipx-${{ runner.os }}-${{ env.REUSE_VERSION }}-${{ env.YAMLLINT_VERSION }}
           restore-keys: pipx-${{ runner.os }}-
       - name: Add $HOME/.local/bin to GITHUB_PATH
         run: echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+      - name: Check REUSE compliance
+        # https://github.com/fsfe/reuse-tool/releases
+        run: |
+          pipx install "reuse==${REUSE_VERSION}"
+          reuse lint
       - name: Classify changes
         # https://github.com/dorny/paths-filter/releases
         # yamllint disable-line rule:line-length
