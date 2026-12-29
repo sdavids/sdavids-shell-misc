@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 = Installation
 :docker-install-url: https://docs.docker.com/install/
+:dockerfmt-install-url: https://github.com/reteps/dockerfmt
 :easyrsa-install-url: https://easy-rsa.readthedocs.io/en/latest/#obtaining-and-using-easy-rsa
 :fnm-install-url: https://github.com/Schniz/fnm#installation
 :gh-cli-install-url: https://github.com/cli/cli#linux--bsd
@@ -45,6 +46,20 @@ $ sudo apt-get install curl
 == Docker
 
 Install {docker-install-url}[Docker].
+
+[#dockerfmt]
+== dockerfmt
+
+=== Linux
+
+Install {dockerfmt-install-url}[dockerfmt].
+
+=== Mac
+
+[,console]
+----
+$ brew install dockerfmt
+----
 
 [#easyrsa]
 == EasyRSA
